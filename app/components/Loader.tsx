@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { assetPath } from './assetPath';
 
 interface LoaderProps {
   onComplete: () => void;
@@ -101,7 +102,7 @@ export default function Loader({ onComplete }: LoaderProps) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={leftImgRef}
-          src="/right into logo.JPEG"
+          src={assetPath('right into logo.JPEG')}
           alt=""
           style={{
             width: IMG_SIZE,
@@ -132,7 +133,7 @@ export default function Loader({ onComplete }: LoaderProps) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={rightImgRef}
-          src="/left intro logo.JPEG"
+          src={assetPath('left intro logo.JPEG')}
           alt=""
           style={{
             width: IMG_SIZE,

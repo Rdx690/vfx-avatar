@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { assetPath } from './assetPath';
 
 interface FrameSectionProps {
   folder: string;
@@ -80,7 +81,7 @@ export default function FrameSection({
     for (let i = 0; i < frameCount; i++) {
       const img = new Image();
       const padded = String(i + 1 + frameOffset).padStart(3, '0');
-      img.src = `/${folder.replace(/ /g, '%20')}/ezgif-frame-${padded}.webp`;
+      img.src = assetPath(`${folder.replace(/ /g, '%20')}/ezgif-frame-${padded}.webp`);
       img.onload = () => {
         imagesRef.current[i] = img;
         loadedCountRef.current++;

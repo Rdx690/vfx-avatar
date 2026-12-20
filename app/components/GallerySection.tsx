@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import NextImage from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { assetPath } from './assetPath';
 
 const FOLDER = 'gallery%20section';
 
@@ -340,7 +341,7 @@ export default function GallerySection() {
               >
                 {[...movie.images, ...movie.images].map((file, ii) => {
                   const h = CARD_HEIGHTS[ii % CARD_HEIGHTS.length];
-                  const src = `/${FOLDER}/${file}`;
+                  const src = assetPath(`${FOLDER}/${file}`);
                   return (
                     <div
                       key={`${movie.id}-${ii}`}
